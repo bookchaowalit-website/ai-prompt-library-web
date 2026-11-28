@@ -33,8 +33,8 @@ Sources: `app/page.tsx`, `lib/prompts.ts`, `lib/local-store.ts`, `app/api/mcp/ro
 
 - ไม่มี backend/ฐานข้อมูล ไม่เรียกโมเดล (ข้อยกเว้น: รายงาน error ไป Sentry ตามด้านล่าง); `{{...}}` เป็นข้อความธรรมดา
 - `/api/mcp` เป็น JSON-RPC แบบ stateless รองรับเฉพาะ `initialize`, `tools/list`, `tools/call`: error ทุกชนิด (รวม method/tool ไม่รู้จัก) ตอบ HTTP 400 พร้อม code JSON-RPC
-- error ฝั่งเว็บและ server ไป Sentry เมื่อมี `NEXT_PUBLIC_SENTRY_DSN` (`lib/sentry.ts`); `PRODUCT.md` ว่าตั้งบน Vercel แล้ว แต่ใช้ได้เมื่อ deploy ครั้งถัดไป [ต้องยืนยัน]
-- CI (`ci.yml`) ไม่มีขั้น deploy; deploy แยกต่างหาก (ดู G1)
+- error ฝั่งเว็บและ server ไป Sentry เมื่อมี `NEXT_PUBLIC_SENTRY_DSN` (`lib/sentry.ts`); `PRODUCT.md` ว่าตั้งบน Vercel แล้ว [ต้องยืนยัน]
+- CI (`ci.yml`) ไม่มีขั้น deploy; deploy แยกต่างหาก: Vercel project `bookchaowalit-prompt-library-frontend` มี Git link ไป GitHub repo นี้ production branch `main` จึง push เข้า `main` แล้ว deploy (ตรวจผ่าน Vercel API 2026-11-28, ดู G1); production ตอนนี้ = `main` HEAD 3559c6f ซึ่ง deploy ล่าสุดทำผ่าน Vercel CLI
 - ข้อจำกัดที่บันทึกไว้ใน `PRODUCT.md` §Known limits (focus หลัง Undo, ตำแหน่ง Undo, Undo เปิด recipe ที่ถูกกรองซ่อน) เป็น app ที่ freeze ไม่แก้
 
 ## To-Be
@@ -45,9 +45,9 @@ Sources: `app/page.tsx`, `lib/prompts.ts`, `lib/local-store.ts`, `app/api/mcp/ro
 
 | ID | As-Is → To-Be | Status | Owner | Evidence |
 |---|---|---|---|---|
-| G1 | Vercel Git link ชี้ repo ชื่อเก่า push `main` จึงไม่ deploy (deploy ด้วย CLI เท่านั้น) → owner เชื่อม Vercel Git กับ repo นี้ | todo | owner | `PRODUCT.md` §Live URL and deploy state (owner action D9) |
+| G1 | Vercel Git link ชี้ repo ชื่อเก่า push `main` จึงไม่ deploy (deploy ด้วย CLI เท่านั้น) → owner เชื่อม Vercel Git กับ repo นี้ | done | owner | `PRODUCT.md` §Live URL and deploy state (owner action D9); Vercel API 2026-11-28: project `bookchaowalit-prompt-library-frontend` Git link → `bookchaowalit-website/ai-prompt-library-web`, production branch `main` |
 | G2 | ไม่มี To-Be ของกระบวนการ → owner กำหนด (หรือยืนยันว่าแอปนี้คงขอบเขตปัจจุบัน) | decide | owner | ไม่มีใน `PRODUCT.md` / `docs/` |
 
 ## Open questions
 
-- production ตามหลัง `main` อยู่เท่าไร (PRODUCT.md: ไม่มี Sentry, MCP route เก่า) [ต้องยืนยัน]
+- ไม่มีคำถามค้างเรื่อง production ตามหลัง `main`: production = `main` HEAD 3559c6f (ตรวจ 2026-11-28)
