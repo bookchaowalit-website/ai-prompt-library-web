@@ -34,7 +34,7 @@ Sources: `app/page.tsx`, `lib/prompts.ts`, `lib/local-store.ts`, `app/api/mcp/ro
 - ไม่มี backend/ฐานข้อมูล ไม่เรียกโมเดล (ข้อยกเว้น: รายงาน error ไป Sentry ตามด้านล่าง); `{{...}}` เป็นข้อความธรรมดา
 - `/api/mcp` เป็น JSON-RPC แบบ stateless รองรับเฉพาะ `initialize`, `tools/list`, `tools/call`: error ทุกชนิด (รวม method/tool ไม่รู้จัก) ตอบ HTTP 400 พร้อม code JSON-RPC
 - error ฝั่งเว็บและ server ไป Sentry เมื่อมี `NEXT_PUBLIC_SENTRY_DSN` (`lib/sentry.ts`); `PRODUCT.md` ว่าตั้งบน Vercel แล้ว [ต้องยืนยัน]
-- CI (`ci.yml`) ไม่มีขั้น deploy; deploy แยกต่างหาก: Vercel project `bookchaowalit-prompt-library-frontend` มี Git link ไป GitHub repo นี้ production branch `main` จึง push เข้า `main` แล้ว deploy (ตรวจผ่าน Vercel API 2026-11-28, ดู G1); production ตอนนี้ = `main` HEAD 3559c6f ซึ่ง deploy ล่าสุดทำผ่าน Vercel CLI
+- CI (`ci.yml`) ไม่มีขั้น deploy; deploy แยกต่างหาก: Vercel project `bookchaowalit-prompt-library-frontend` มี Git link ไป GitHub repo นี้ production branch `main` จึง push เข้า `main` แล้ว deploy (ตรวจผ่าน Vercel API 2026-11-28, ดู G1); production ตอนนี้ = `main` HEAD 3559c6f ซึ่ง deploy ล่าสุดผ่าน Vercel Git
 - ข้อจำกัดที่บันทึกไว้ใน `PRODUCT.md` §Known limits (focus หลัง Undo, ตำแหน่ง Undo, Undo เปิด recipe ที่ถูกกรองซ่อน) เป็น app ที่ freeze ไม่แก้
 
 ## To-Be
