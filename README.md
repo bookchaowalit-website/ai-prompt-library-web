@@ -3,7 +3,7 @@
 A local prompt recipe shelf: browse four sample recipes by stage and area, search them, edit and copy the exact
 instruction, and add or remove your own. Everything you change is saved only in this browser (localStorage).
 
-Live: https://prompt-library.bookchaowalit.com (deployed by Vercel CLI; it can lag `main`, see `PRODUCT.md`).
+Live: https://prompt-library.bookchaowalit.com (Git-linked, a push to `main` starts a deploy; see `PRODUCT.md`).
 
 ## What it does not do
 
